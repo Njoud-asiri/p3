@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>تسجيل الدخول | مكتبة الراقية</title>
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(135deg, #4e4376, #2b5876);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-container {
+      background: #fff;
+      padding: 40px 35px;
+      border-radius: 15px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      text-align: center;
+      animation: fadeIn 0.6s ease;
+    }
+
+    h2 {
+      color: #4e4376;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      border-color: #4e4376;
+      outline: none;
+    }
+
+    button {
+      width: 95%;
+      padding: 12px;
+      background: linear-gradient(135deg, #4e4376, #2b5876);
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #6a4fbf, #374785);
+    }
+
+    .msg {
+      margin-top: 15px;
+      color: #ff5722;
+      font-size: 14px;
+    }
+
+    .register-link {
+      display: block;
+      margin-top: 20px;
+      color: #4e4376;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .register-link:hover {
+      color: #ff9800;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>تسجيل الدخول</h2>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+      <input type="password" id="password" placeholder="كلمة المرور" required>
+      <button type="submit">دخول</button>
+    </form>
+
+    <p class="msg" id="msg"></p>
+
+    <a href="register.html" class="register-link">ليس لديك حساب؟ أنشئ حساب جديد</a>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const msg = document.getElementById('msg');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // منع تحديث الصفحة التلقائي
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (email === "" || password === "") {
+        msg.textContent = "الرجاء تعبئة جميع الحقول ✏️";
+        msg.style.color = "#ff5722";
+        return;
+      }
+
+      // تحقق مبدئي فقط (تجريبي)
+      if (email === "user@example.com" && password === "1234") {
+        msg.style.color = "#4caf50";
+        msg.textContent = "تم تسجيل الدخول بنجاح ✅";
+      } else {
+        msg.style.color = "#f44336";
+        msg.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة ❌";
+      }
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>

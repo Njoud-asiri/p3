@@ -1,0 +1,104 @@
+<!-- home.html -->
+{% include 'heder.html' %}
+
+<main>
+  <section class="hero">
+    <h1>مرحـبًا بكم في مكتبة الراقية 📚</h1>
+    <p>اكتشف عالمًا من المعرفة والقصص الملهمة في مكان واحد.</p>
+    <button onclick="showBooks()">استعرض الكتب</button>
+  </section>
+
+  <section class="books" id="books-section" style="display:none;">
+    <h2>📖 الكتب الأكثر قراءة</h2>
+    <div class="book-grid">
+      <div class="book">
+        <img src="https://i.ibb.co/XYvK6Rb/book1.jpg" alt="book1">
+        <h4>رواية العصفور الأزرق</h4>
+      </div>
+      <div class="book">
+        <img src="https://i.ibb.co/T1DCx8D/book2.jpg" alt="book2">
+        <h4>ذكريات في الصحراء</h4>
+      </div>
+      <div class="book">
+        <img src="https://i.ibb.co/JFdLJqg/book3.jpg" alt="book3">
+        <h4>علوم المستقبل</h4>
+      </div>
+    </div>
+  </section>
+</main>
+
+{% include 'footer.html' %}
+
+<style>
+  body {
+    font-family: 'Tajawal', sans-serif;
+    margin: 0;
+    background: #fafafa;
+    color: #222;
+  }
+
+  main {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #f5af19, #f12711);
+    color: white;
+    padding: 60px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  }
+
+  .hero button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: white;
+    color: #f12711;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .hero button:hover {
+    background: #ffeb3b;
+  }
+
+  .books {
+    margin-top: 60px;
+  }
+
+  .book-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+  }
+
+  .book {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    width: 180px;
+    padding: 15px;
+  }
+
+  .book img {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  .book h4 {
+    margin-top: 10px;
+  }
+</style>
+
+<script>
+  function showBooks() {
+    const section = document.getElementById('books-section');
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+  }
+</script>

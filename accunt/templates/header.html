@@ -1,0 +1,84 @@
+<!-- header.html -->
+<header>
+  <div class="navbar">
+    <div class="logo">📚 مكتبة الراقية</div>
+
+    <nav>
+      <a href="home.html">الرئيسية</a>
+      <a href="#">الكتب</a>
+      <a href="#">الأقسام</a>
+      <a href="#">من نحن</a>
+      <a href="#">تواصل معنا</a>
+    </nav>
+
+    <div class="auth-buttons">
+      <a href="login.html" class="btn-login">تسجيل الدخول</a>
+      <a href="register.html" class="btn-register">إنشاء حساب</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  header {
+    background: linear-gradient(135deg, #2b5876, #4e4376);
+    color: white;
+    padding: 15px 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  nav a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  nav a:hover {
+    color: #ffe082;
+  }
+
+  /* أزرار تسجيل الدخول وإنشاء الحساب */
+  .auth-buttons {
+    display: flex;
+    gap: 10px;
+  }
+
+  .auth-buttons a {
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+
+  .btn-login {
+    background: #ffffff;
+    color: #4e4376;
+  }
+
+  .btn-login:hover {
+    background: #dcd6f7;
+  }
+
+  .btn-register {
+    background: #ff9800;
+    color: #fff;
+  }
+
+  .btn-register:hover {
+    background: #ffa726;
+  }
+</style>
